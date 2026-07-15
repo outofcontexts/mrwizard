@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://Resource/CutScene2.webm" type="VideoStream" id=1]
+[ext_resource path="res://CutsceneBoss.gd" type="Script" id=2]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="VideoPlayer" type="VideoPlayer" parent="."]
+margin_right = 804.0
+margin_bottom = 600.0
+stream = ExtResource( 1 )
+autoplay = true
+script = ExtResource( 2 )
+
+[connection signal="finished" from="VideoPlayer" to="VideoPlayer" method="_on_VideoPlayer_finished"]

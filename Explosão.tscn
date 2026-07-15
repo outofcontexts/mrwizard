@@ -1,0 +1,22 @@
+[gd_scene load_steps=7 format=2]
+
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte4.png" type="Texture" id=1]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte1.png" type="Texture" id=2]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte2.png" type="Texture" id=3]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte3.png" type="Texture" id=4]
+[ext_resource path="res://Explosão.gd" type="Script" id=5]
+
+[sub_resource type="SpriteFrames" id=1]
+animations = [ {
+"frames": [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 1 ), null ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+} ]
+
+[node name="Explosão" type="Node2D"]
+script = ExtResource( 5 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+position = Vector2( 386, 199 )
+frames = SubResource( 1 )

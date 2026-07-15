@@ -1,0 +1,60 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://Enemy.gd" type="Script" id=1]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Monstro1.png" type="Texture" id=2]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte1.png" type="Texture" id=3]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte2.png" type="Texture" id=4]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte4.png" type="Texture" id=5]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Monstro/Monstro 1 (Fantasma)/Morte/Morte3.png" type="Texture" id=6]
+[ext_resource path="res://fumaca.tscn" type="PackedScene" id=7]
+[ext_resource path="res://Resource/efeitosSonoros/Enemy/Death.wav" type="AudioStream" id=8]
+
+[sub_resource type="RectangleShape2D" id=2]
+extents = Vector2( 19, 36 )
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 17, 30 )
+
+[sub_resource type="SpriteFrames" id=4]
+animations = [ {
+"frames": [ ExtResource( 2 ) ],
+"loop": true,
+"name": "default",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 3 ), ExtResource( 4 ), ExtResource( 6 ), ExtResource( 5 ) ],
+"loop": false,
+"name": "morte",
+"speed": 7.0
+} ]
+
+[node name="Enemy" type="KinematicBody2D" groups=["inimigo"]]
+script = ExtResource( 1 )
+fumaca_scene = ExtResource( 7 )
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2( 0, 12 )
+shape = SubResource( 2 )
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2( 0, 18 )
+shape = SubResource( 3 )
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+enabled = true
+cast_to = Vector2( -4, 55 )
+
+[node name="RayCast2D2" type="RayCast2D" parent="."]
+cast_to = Vector2( 22, 49 )
+
+[node name="RayCast2D3" type="RayCast2D" parent="."]
+cast_to = Vector2( -28, 47 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+frames = SubResource( 4 )
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 8 )
+volume_db = -20.101

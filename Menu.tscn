@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://Resource/MagoSpriteCompleta/Itens/Play.png" type="Texture" id=1]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Itens/Imagem do WhatsApp de 2025-05-06 à(s) 16.08.28_ec4f0f4e.jpg" type="Texture" id=2]
+[ext_resource path="res://Botão.gd" type="Script" id=3]
+[ext_resource path="res://Resource/Mago song.mp3" type="AudioStream" id=4]
+[ext_resource path="res://COMO-JOGAR.png" type="Texture" id=5]
+[ext_resource path="res://ComoJogar.gd" type="Script" id=6]
+[ext_resource path="res://Resource/play-botao.png" type="Texture" id=7]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 404, 303 )
+scale = Vector2( 0.515625, 0.585938 )
+texture = ExtResource( 2 )
+
+[node name="PlayButtonSprite" type="Sprite" parent="."]
+position = Vector2( 564, 433 )
+scale = Vector2( 212, 144 )
+texture = ExtResource( 1 )
+region_enabled = true
+script = ExtResource( 3 )
+
+[node name="Sprite2" type="Sprite" parent="."]
+position = Vector2( 672, 517 )
+scale = Vector2( 0.25955, 0.25955 )
+texture = ExtResource( 7 )
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 4 )
+autoplay = true
+
+[node name="ComoJogar" type="Sprite" parent="."]
+position = Vector2( 133, 537 )
+scale = Vector2( 0.242188, 0.242188 )
+texture = ExtResource( 5 )
+script = ExtResource( 6 )

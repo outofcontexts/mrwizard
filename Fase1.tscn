@@ -1,0 +1,319 @@
+[gd_scene load_steps=39 format=2]
+
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Andando/MagoAndando2.png" type="Texture" id=1]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Andando/MagoAndando3.png" type="Texture" id=2]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Andando/MagoAndando4.png" type="Texture" id=3]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Morte/MagoMorte01.png" type="Texture" id=4]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Morte/MagoMorte02.png" type="Texture" id=5]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Morte/MagoMorte03.png" type="Texture" id=6]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Pulo/MagoPulo.png" type="Texture" id=7]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Parado/MagoParado01.png" type="Texture" id=8]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Andando/MagoAndando1.png" type="Texture" id=9]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Magia/MagoMagia01.png" type="Texture" id=10]
+[ext_resource path="res://Player.gd" type="Script" id=11]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Magia/MagoMagia03.png" type="Texture" id=12]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Magia/MagoMagia04.png" type="Texture" id=13]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Mago/Magia/MagoMagia02.png" type="Texture" id=14]
+[ext_resource path="res://Resource/cenários/Floresta noturna.png" type="Texture" id=15]
+[ext_resource path="res://Vida.gd" type="Script" id=16]
+[ext_resource path="res://HUD.gd" type="Script" id=17]
+[ext_resource path="res://Enemy.tscn" type="PackedScene" id=18]
+[ext_resource path="res://portal.tscn" type="PackedScene" id=19]
+[ext_resource path="res://pedregulhos.tscn" type="PackedScene" id=20]
+[ext_resource path="res://Magia.tscn" type="PackedScene" id=21]
+[ext_resource path="res://Explosão.tscn" type="PackedScene" id=22]
+[ext_resource path="res://Pedra.tscn" type="PackedScene" id=23]
+[ext_resource path="res://Grama.tscn" type="PackedScene" id=24]
+[ext_resource path="res://Cogumelo.tscn" type="PackedScene" id=25]
+[ext_resource path="res://Tronco.tscn" type="PackedScene" id=26]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Itens/Coração.png" type="Texture" id=27]
+[ext_resource path="res://fumaca.tscn" type="PackedScene" id=28]
+[ext_resource path="res://Resource/Level1.mp3" type="AudioStream" id=29]
+[ext_resource path="res://Resource/efeitosSonoros/Player/FireBall.wav" type="AudioStream" id=30]
+[ext_resource path="res://BolaDeEnergia.tscn" type="PackedScene" id=31]
+[ext_resource path="res://Resource/efeitosSonoros/Player/Hurt2.wav" type="AudioStream" id=32]
+[ext_resource path="res://Resource/cenários/CAHAO ESCURO.jpg" type="Texture" id=33]
+
+[sub_resource type="RectangleShape2D" id=3]
+extents = Vector2( 2064, 253 )
+
+[sub_resource type="Theme" id=6]
+
+[sub_resource type="SpriteFrames" id=7]
+animations = [ {
+"frames": [ ExtResource( 9 ), ExtResource( 1 ), ExtResource( 2 ), ExtResource( 3 ), ExtResource( 2 ), ExtResource( 1 ) ],
+"loop": true,
+"name": "Andando",
+"speed": 7.0
+}, {
+"frames": [ ExtResource( 10 ), ExtResource( 14 ), ExtResource( 12 ), ExtResource( 13 ) ],
+"loop": true,
+"name": "Magia",
+"speed": 12.0
+}, {
+"frames": [ ExtResource( 4 ), ExtResource( 5 ), ExtResource( 6 ) ],
+"loop": false,
+"name": "Morrendo",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 8 ) ],
+"loop": true,
+"name": "Parado",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 7 ) ],
+"loop": true,
+"name": "Pulando",
+"speed": 5.0
+} ]
+
+[sub_resource type="RectangleShape2D" id=8]
+extents = Vector2( 16.75, 42.25 )
+
+[sub_resource type="RectangleShape2D" id=9]
+
+[node name="mundo" type="Node2D"]
+
+[node name="Background" type="Sprite" parent="." groups=["cenário"]]
+position = Vector2( -731.426, -284 )
+scale = Vector2( 1.00195, 1 )
+texture = ExtResource( 15 )
+offset = Vector2( 1242, 373 )
+
+[node name="Background2" type="Sprite" parent="."]
+position = Vector2( 285, -282 )
+scale = Vector2( 1.00195, 1 )
+texture = ExtResource( 15 )
+offset = Vector2( 1242, 373 )
+
+[node name="Background3" type="Sprite" parent="."]
+position = Vector2( 1301, -281 )
+scale = Vector2( 1.00195, 1 )
+texture = ExtResource( 15 )
+offset = Vector2( 1242, 373 )
+
+[node name="Background6" type="Sprite" parent="."]
+position = Vector2( 2301, -281 )
+scale = Vector2( 1.00195, 1 )
+texture = ExtResource( 15 )
+offset = Vector2( 1242, 373 )
+
+[node name="Background4" type="Sprite" parent="."]
+position = Vector2( -1756, -292 )
+scale = Vector2( 1.00195, 1 )
+texture = ExtResource( 15 )
+offset = Vector2( 1242, 373 )
+
+[node name="Background5" type="Sprite" parent="."]
+position = Vector2( -2725, -279 )
+scale = Vector2( 1.00195, 1 )
+texture = ExtResource( 15 )
+offset = Vector2( 1242, 373 )
+
+[node name="CahaoEscuro" type="Sprite" parent="Background5"]
+position = Vector2( 3787.12, 1243 )
+scale = Vector2( 5.9893, 6.40244 )
+texture = ExtResource( 33 )
+
+[node name="Tronco" parent="." instance=ExtResource( 26 )]
+position = Vector2( -512, 258 )
+scale = Vector2( 0.433333, 0.433333 )
+
+[node name="Pedra" parent="." instance=ExtResource( 23 )]
+position = Vector2( 705, 273 )
+scale = Vector2( 0.54, 0.54 )
+
+[node name="Grama" parent="." instance=ExtResource( 24 )]
+position = Vector2( -218, 250 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama2" parent="." instance=ExtResource( 24 )]
+position = Vector2( -414, 247 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama3" parent="." instance=ExtResource( 24 )]
+position = Vector2( -42, 247 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama4" parent="." instance=ExtResource( 24 )]
+position = Vector2( 800, 252 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama5" parent="." instance=ExtResource( 24 )]
+position = Vector2( 994, 249 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama6" parent="." instance=ExtResource( 24 )]
+position = Vector2( 914, 250 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama7" parent="." instance=ExtResource( 24 )]
+position = Vector2( 1236, 249 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama8" parent="." instance=ExtResource( 24 )]
+position = Vector2( 1379, 249 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama9" parent="." instance=ExtResource( 24 )]
+position = Vector2( 1811, 256 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama10" parent="." instance=ExtResource( 24 )]
+position = Vector2( 2033, 249 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama11" parent="." instance=ExtResource( 24 )]
+position = Vector2( 1912, 254 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama12" parent="." instance=ExtResource( 24 )]
+position = Vector2( 2260, 249 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Grama13" parent="." instance=ExtResource( 24 )]
+position = Vector2( 2395, 252 )
+scale = Vector2( 0.6, 0.6 )
+
+[node name="Cogumelo" parent="." instance=ExtResource( 25 )]
+position = Vector2( 626, 275 )
+scale = Vector2( 0.233333, 0.233333 )
+
+[node name="Cogumelo2" parent="." instance=ExtResource( 25 )]
+position = Vector2( 1283, 271 )
+scale = Vector2( 0.233333, 0.233333 )
+
+[node name="Cogumelo3" parent="." instance=ExtResource( 25 )]
+position = Vector2( 1978, 274 )
+scale = Vector2( 0.233333, 0.233333 )
+
+[node name="Enemy" parent="." instance=ExtResource( 18 )]
+position = Vector2( -586, 237 )
+
+[node name="Enemy2" parent="." instance=ExtResource( 18 )]
+position = Vector2( -427, 239 )
+
+[node name="Enemy3" parent="." instance=ExtResource( 18 )]
+position = Vector2( -335, 239 )
+
+[node name="Enemy4" parent="." instance=ExtResource( 18 )]
+position = Vector2( -245, 233 )
+
+[node name="Enemy5" parent="." instance=ExtResource( 18 )]
+position = Vector2( -132, 247 )
+
+[node name="Enemy8" parent="." instance=ExtResource( 18 )]
+position = Vector2( 2440, 239 )
+
+[node name="Enemy9" parent="." instance=ExtResource( 18 )]
+position = Vector2( 2490, 232 )
+
+[node name="Enemy10" parent="." instance=ExtResource( 18 )]
+position = Vector2( 2365, 246 )
+
+[node name="Enemy11" parent="." instance=ExtResource( 18 )]
+position = Vector2( 2201, 228 )
+
+[node name="Enemy12" parent="." instance=ExtResource( 18 )]
+position = Vector2( 2083, 228 )
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2( 16, 0 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2( 994, 552 )
+shape = SubResource( 3 )
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource( 17 )
+
+[node name="LivesLabel" type="Label" parent="HUD"]
+margin_left = 62.0
+margin_top = 4.0
+margin_right = 162.0
+margin_bottom = 18.0
+rect_scale = Vector2( 4, 4 )
+theme = SubResource( 6 )
+text = ":3"
+
+[node name="Sprite" type="Sprite" parent="HUD"]
+position = Vector2( 29, 28 )
+scale = Vector2( 0.405, 0.413333 )
+texture = ExtResource( 27 )
+
+[node name="Node2D" parent="." instance=ExtResource( 19 )]
+position = Vector2( 27, 221 )
+scale = Vector2( 5, 5 )
+
+[node name="Node2D2" parent="." instance=ExtResource( 19 )]
+position = Vector2( 2612, 220 )
+scale = Vector2( 5, 5 )
+
+[node name="Magia" parent="Node2D2" instance=ExtResource( 21 )]
+position = Vector2( -466.4, -151 )
+
+[node name="pedregulhos" parent="." instance=ExtResource( 20 )]
+light_mask = 2
+position = Vector2( -1523, -92 )
+
+[node name="pedregulhos2" parent="." instance=ExtResource( 20 )]
+light_mask = 2
+position = Vector2( 2764, -54 )
+
+[node name="Explosão" parent="." instance=ExtResource( 22 )]
+position = Vector2( -152, 460 )
+
+[node name="BolaDeEnergia" parent="." groups=["energia"] instance=ExtResource( 31 )]
+position = Vector2( 193, -566 )
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 29 )
+volume_db = -12.235
+autoplay = true
+
+[node name="Player" type="KinematicBody2D" parent="." groups=["player"]]
+position = Vector2( 262, 221 )
+script = ExtResource( 11 )
+speed = 150
+jump_force = -500
+magia_scene = ExtResource( 21 )
+fumaca_scene = ExtResource( 28 )
+
+[node name="SpawnMagia" type="Node2D" parent="Player"]
+position = Vector2( 27, 15 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="Player"]
+position = Vector2( 0, 17 )
+frames = SubResource( 7 )
+animation = "Andando"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2( -7, 18 )
+shape = SubResource( 8 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2( 117, 9 )
+current = true
+
+[node name="Vida" type="Node" parent="Player"]
+script = ExtResource( 16 )
+
+[node name="Hitbox" type="Area2D" parent="Player"]
+position = Vector2( -2, 20 )
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Hitbox"]
+position = Vector2( -3, -1 )
+shape = SubResource( 9 )
+
+[node name="SomTiro" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource( 30 )
+volume_db = -22.733
+
+[node name="SomDano" type="AudioStreamPlayer" parent="Player"]
+stream = ExtResource( 32 )
+volume_db = -22.744
+pitch_scale = 1.09
+
+[connection signal="body_entered" from="Player/Hitbox" to="Player" method="_on_Hitbox_body_entered"]

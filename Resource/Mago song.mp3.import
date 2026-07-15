@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Mago song.mp3-be5a519a9e694f2274edb9af5000c13f.mp3str"
+
+[deps]
+
+source_file="res://Resource/Mago song.mp3"
+dest_files=[ "res://.import/Mago song.mp3-be5a519a9e694f2274edb9af5000c13f.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0

@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Resource/MagoSpriteCompleta/BruxoRadamés/BruxoMagia.png" type="Texture" id=1]
+[ext_resource path="res://Resource/MagoSpriteCompleta/BruxoRadamés/Bruxo1.png" type="Texture" id=2]
+[ext_resource path="res://Resource/MagoSpriteCompleta/BruxoRadamés/Bruxo2.png" type="Texture" id=3]
+[ext_resource path="res://Resource/MagoSpriteCompleta/BruxoRadamés/Bruxo3.png" type="Texture" id=4]
+[ext_resource path="res://Resource/efeitosSonoros/Radamés/Hurt.wav" type="AudioStream" id=5]
+[ext_resource path="res://Resource/efeitosSonoros/Radamés/EnergyBall.wav" type="AudioStream" id=6]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 21.5, 43.5 )
+
+[sub_resource type="SpriteFrames" id=2]
+animations = [ {
+"frames": [ ExtResource( 2 ), ExtResource( 3 ), ExtResource( 4 ), ExtResource( 3 ) ],
+"loop": true,
+"name": "Andando",
+"speed": 5.0
+}, {
+"frames": [ ExtResource( 1 ) ],
+"loop": true,
+"name": "Poder",
+"speed": 5.0
+} ]
+
+[node name="BossRadam" type="KinematicBody2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2( -3.5, 3.5 )
+shape = SubResource( 1 )
+
+[node name="AnimatedSprite" type="AnimatedSprite" parent="."]
+frames = SubResource( 2 )
+animation = "Poder"
+
+[node name="SpawnMagia" type="Position2D" parent="."]
+position = Vector2( 34, -11 )
+
+[node name="SomDano" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 5 )
+volume_db = -22.742
+
+[node name="SomTiro" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 6 )
+volume_db = -26.218

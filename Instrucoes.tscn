@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=2]
+
+[ext_resource path="res://Resource/voltar-botao.png" type="Texture" id=1]
+[ext_resource path="res://Resource/MagoSpriteCompleta/Itens/Imagem do WhatsApp de 2025-05-06 à(s) 16.08.28_ec4f0f4e.jpg" type="Texture" id=2]
+[ext_resource path="res://VoltarBotao.gd" type="Script" id=3]
+[ext_resource path="res://Resource/Mago song.mp3" type="AudioStream" id=4]
+[ext_resource path="res://botao.jpg" type="Texture" id=5]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Sprite" type="Sprite" parent="."]
+position = Vector2( 404, 303 )
+scale = Vector2( 0.515625, 0.585938 )
+texture = ExtResource( 2 )
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 4 )
+autoplay = true
+
+[node name="Botao" type="Sprite" parent="."]
+position = Vector2( 394, 301.5 )
+scale = Vector2( 0.640625, 0.599 )
+texture = ExtResource( 5 )
+
+[node name="Sprite2" type="Sprite" parent="."]
+
+[node name="VoltarBotao" type="Sprite" parent="."]
+position = Vector2( 190, 543 )
+scale = Vector2( 0.255859, 0.255859 )
+texture = ExtResource( 1 )
+script = ExtResource( 3 )

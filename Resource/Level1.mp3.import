@@ -1,0 +1,15 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+path="res://.import/Level1.mp3-2dbe45aa08649cee31e257a83b020a27.mp3str"
+
+[deps]
+
+source_file="res://Resource/Level1.mp3"
+dest_files=[ "res://.import/Level1.mp3-2dbe45aa08649cee31e257a83b020a27.mp3str" ]
+
+[params]
+
+loop=true
+loop_offset=0
